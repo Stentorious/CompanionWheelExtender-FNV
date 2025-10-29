@@ -1,0 +1,85 @@
+int iPageCount
+int iPageCurrent
+int iTemp
+array_var aJSON
+array_var aForE
+array_var aWheelSection
+array_var aCallMap
+string_var sTilePath
+
+begin function {aJSON}
+
+	iPageCount = GetUIFloatAlt "CompanionWheelMenu\_CWE+PageCount"
+	iPageCurrent = GetUIFloatAlt "CompanionWheelMenu\_CWE+PageCurrent"
+
+	; Update page label
+	SetUIStringAlt "CompanionWheelMenu\_CWE+PageString" "Page: %g/%g" iPageCurrent iPageCount
+
+	aCallMap = Ar_Map "udf"::1, "file"::2, "event"::3, "snippet"::4, "console"::5, "topic"::6
+
+	; Loop
+	foreach aForE <- aJSON["pages"][$(iPageCurrent - 2)]["sections"]
+
+		aWheelSection = *aForE
+		sTilePath = "CompanionWheelMenu\NOGLOW_BRANCH\CWM_MainRect\CWM_Button_Submenu_" + (aForE["key"]) + "\"
+
+		SetUIStringAlt ("CompanionWheelMenu\NOGLOW_BRANCH\CWM_MainRect\CWM_ButtonPreviewText_Clone\_Submenu_" + (aForE["key"])) (aWheelSection["previewText"])
+
+		SetUIStringAlt ((sTilePath) + "user9") (aWheelSection["texture"]["on"])
+		SetUIStringAlt ((sTilePath) + "user8") (aWheelSection["texture"]["off"])
+
+		; Call function
+		if eval Ar_HasKey aWheelSection "call"
+			iTemp = aCallMap[(aWheelSection["call"]["type"])]
+			SetUIStringAlt ((sTilePath) + "_command") (aWheelSection["call"]["value"])
+
+			if eval Ar_HasKey aWheelSection["call"] "closeMenu"
+				SetUIFloatAlt ((sTilePath) + "_close") (aWheelSection["call"]["closeMenu"])
+			endif
+		else
+			iTemp = 0
+		endif
+		SetUIFloatAlt ((sTilePath) + "_command_type") iTemp
+
+		; Click sound
+		if eval Ar_HasKey aWheelSection "sound"
+			if eval Ar_HasKey aWheelSection["sound"] "form" && IsFormValid (EditorIDToFormID (aWheelSection["sound"]["form"]))
+				iTemp = 0
+				SetUIFloatAlt ((sTilePath) + "_sound") (aWheelSection["sound"]["form"])
+			elseif eval Ar_HasKey aWheelSection["sound"] "path"
+				iTemp = 1
+				SetUIFloatAlt ((sTilePath) + "_sound") (aWheelSection["sound"]["path"])
+			endif
+			SetUIFloatAlt ((sTilePath) + "_sound_type") iTemp
+		endif
+
+		; Visibility
+		if eval Ar_HasKey aWheelSection "enable"
+			iTemp = aWheelSection["enable"]
+		else
+			iTemp = 0
+		endif
+		if eval Ar_HasKey aWheelSection "state"
+			if eval (Call (CompileScript "CompanionWheelExtender\GetValue.gek") aWheelSection["state"]) == aWheelSection["state"]["value"]
+				iTemp = 1
+			else
+				iTemp = 0
+				if eval Ar_HasKey aWheelSection["state"] "disable"
+					iTemp += (aWheelSection["state"]["disable"] * 2)
+				endif
+			endif
+		endif
+		if eval iTemp > 0
+			SetUIFloatAlt ((sTilePath) + "_active") 1
+		endif
+		if eval iTemp == 2
+			SetUIFloatAlt ((sTilePath) + "target") 0
+		endif
+
+	loop
+
+	; Cleanup
+	aJSON = aForE = aWheelSection = aCallMap = Ar_Null
+	sv_Destruct sTilePath
+
+end

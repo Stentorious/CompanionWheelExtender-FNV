@@ -1,0 +1,75 @@
+<!-- Step Back (VUI+ B)-->
+<_PCButton_B_0> CWM_Button_Back_Up </_PCButton_B_0>
+<_PCButton_B_1> CWM_Button_Submenu_4 </_PCButton_B_1>
+<_PCButton_B>
+	<copy src="io()" trait="_CWE+Submenu" />
+	<copy src="me()" trait="_PCButton_B_" />
+</_PCButton_B>
+<_CWM_Button_Back_Up> B) </_CWM_Button_Back_Up>
+
+<!-- Near/Far (VUI+ D)-->
+ <_PCButton_D_0> CWM_Button_Near_Far </_PCButton_D_0>
+<_PCButton_D_1> CWM_Button_Submenu_5 </_PCButton_D_1>
+<_PCButton_D>
+	<copy src="io()" trait="_CWE+Submenu" />
+	<copy src="me()" trait="_PCButton_D_" />
+</_PCButton_D>
+<_CWM_Button_Near_Far> D) </_CWM_Button_Near_Far>
+
+<!-- Inventory (VUI+ I)-->
+<_PCButton_I_0> CWM_Button_Open_Inventory </_PCButton_I_0>
+<_PCButton_I_1> CWM_Button_Submenu_6 </_PCButton_I_1>
+<_PCButton_I>
+	<copy src="io()" trait="_CWE+Submenu" />
+	<copy src="me()" trait="_PCButton_I_" />
+</_PCButton_I>
+<_CWM_Button_Open_Inventory> I) </_CWM_Button_Open_Inventory>
+
+<!--VUI+ Ranged/Melee (VUI+ M) -->
+<_PCButton_M_0> CWM_Button_Ranged_Melee </_PCButton_M_0>
+<_PCButton_M_1> CWM_Button_Submenu_7 </_PCButton_M_1>
+<_PCButton_M>
+	<copy src="io()" trait="_CWE+Submenu" />
+	<copy src="me()" trait="_PCButton_M_" />
+</_PCButton_M>
+<_CWM_Button_Ranged_Melee> M) </_CWM_Button_Ranged_Melee>
+
+<!--VUI+ Aggressive/Passive (VUI+ A) -->
+<_PCButton_A_0> CWM_Button_Aggressive_Passive </_PCButton_A_0>
+<_PCButton_A_1> CWM_Button_Submenu_0 </_PCButton_A_1>
+<_PCButton_A>
+	<copy src="io()" trait="_CWE+Submenu" />
+	<copy src="me()" trait="_PCButton_A_" />
+</_PCButton_A>
+<_CWM_Button_Aggressive_Passive> A) </_CWM_Button_Aggressive_Passive>
+
+<!--VUI+ Use Stim (VUI+ S) -->
+<_PCButton_S_0> CWM_Button_Use_Stim </_PCButton_S_0>
+<_PCButton_S_1> CWM_Button_Submenu_1 </_PCButton_S_1>
+<_PCButton_S>
+	<copy src="io()" trait="_CWE+Submenu" />
+	<copy src="me()" trait="_PCButton_S_" />
+</_PCButton_S>
+<_CWM_Button_Use_Stim> S) </_CWM_Button_Use_Stim>
+
+<!--VUI+ Wait/Follow (VUI+ W) -->
+<_PCButton_W_0> CWM_Button_Stay_Follow </_PCButton_W_0>
+<_PCButton_W_1> CWM_Button_Submenu_2 </_PCButton_W_1>
+<_PCButton_W>
+	<copy src="io()" trait="_CWE+Submenu" />
+	<copy src="me()" trait="_PCButton_W_" />
+</_PCButton_W>
+<_CWM_Button_Stay_Follow> W) </_CWM_Button_Stay_Follow>
+
+<!--VUI+ Talk (VUI+ T) -->
+<_PCButton_T_0> CWM_Button_Talk_To </_PCButton_T_0>
+<_PCButton_T_1> CWM_Button_Submenu_3 </_PCButton_T_1>
+<_PCButton_T>
+	<copy src="io()" trait="_CWE+Submenu" />
+	<copy src="me()" trait="_PCButton_T_" />
+</_PCButton_T>
+<_CWM_Button_Talk_To> T) </_CWM_Button_Talk_To>
+
+<!--VUI+ Exit (VUI+ X) -->
+<_PCButton_X> CWM_Button_Exit </_PCButton_X>
+<_CWM_Button_Exit> X) </_CWM_Button_Exit>

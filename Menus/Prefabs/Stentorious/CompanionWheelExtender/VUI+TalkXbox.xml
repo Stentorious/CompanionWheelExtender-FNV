@@ -1,0 +1,7 @@
+<visible>
+	<copy src="parent" trait="_VUI+Slice" /> <neq> 8 </neq>
+	<onlyif>
+		<copy src="globals" trait="_Has360Controller"/>
+		<and> <not src="io()" trait="_CWE+Submenu"/> </and>
+	</onlyif>
+</visible>

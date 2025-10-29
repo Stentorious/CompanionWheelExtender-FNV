@@ -1,0 +1,46 @@
+; Companion Wheel Extender - Stentorious
+
+; Check for requirements
+if eval GetNVSEVersion < 6 || (GetNVSEVersion == 6 && GetNVSERevision < 4)
+	MessageBoxEx "Companion Wheel Extender missing requirement!%rInstall xNVSE 6.4.0+."
+	return
+endif
+if GetPluginVersion "JohnnyGuitarNVSE" < 360
+	MessageBoxEx "Companion Wheel Extender missing requirement!%rInstall latest JohnnyGuitar NVSE plugin."
+	return
+endif
+if GetPluginVersion "ShowOffNVSE Plugin" < 165
+	MessageBoxEx "Companion Wheel Extender missing requirement!%rInstall latest ShowOff NVSE plugin."
+	return
+endif
+if GetPluginVersion "UI Organizer Plugin" < 230
+	MessageBoxEx "Companion Wheel Extender missing requirement!%rInstall latest User Interface Organizer plugin."
+	return
+endif
+
+SetOnMenuOpenEventHandler (CompileScript "CompanionWheelExtender\OnMenuOpen.gek") 1 1075
+SetOnMenuCloseEventHandler (CompileScript "CompanionWheelExtender\OnMenuClose.gek") 1 1075
+
+
+; KB&M inputs
+SetOnKeyDownEventHandler (CompileScript "CompanionWheelExtender\InputHandler.gek") 1 16			; Q
+SetOnKeyDownEventHandler (CompileScript "CompanionWheelExtender\InputHandler.gek") 1 18			; E
+SetOnKeyDownEventHandler (CompileScript "CompanionWheelExtender\InputHandler.gek") 1 256		; Left Mouse
+
+; Controller inputs
+SetEventHandler "OnButtonDown:256" (CompileScript "CompanionWheelExtender\InputHandler.gek")	; LB
+SetEventHandler "OnButtonDown:512" (CompileScript "CompanionWheelExtender\InputHandler.gek")	; RB
+SetEventHandler "OnButtonDown:4096" (CompileScript "CompanionWheelExtender\InputHandler.gek")	; A
+
+; VUI+ keybind support
+if eval GetUIFloatAlt "StartMenu\_VUI+" < 1
+	return
+endif
+SetOnMenuClickEventHandler (CompileScript "CompanionWheelExtender\OnMenuClick.gek") 1 "CompanionWheelMenu#100"
+SetOnMenuClickEventHandler (CompileScript "CompanionWheelExtender\OnMenuClick.gek") 1 "CompanionWheelMenu#101"
+SetOnMenuClickEventHandler (CompileScript "CompanionWheelExtender\OnMenuClick.gek") 1 "CompanionWheelMenu#102"
+SetOnMenuClickEventHandler (CompileScript "CompanionWheelExtender\OnMenuClick.gek") 1 "CompanionWheelMenu#103"
+SetOnMenuClickEventHandler (CompileScript "CompanionWheelExtender\OnMenuClick.gek") 1 "CompanionWheelMenu#104"
+SetOnMenuClickEventHandler (CompileScript "CompanionWheelExtender\OnMenuClick.gek") 1 "CompanionWheelMenu#105"
+SetOnMenuClickEventHandler (CompileScript "CompanionWheelExtender\OnMenuClick.gek") 1 "CompanionWheelMenu#106"
+SetOnMenuClickEventHandler (CompileScript "CompanionWheelExtender\OnMenuClick.gek") 1 "CompanionWheelMenu#107"

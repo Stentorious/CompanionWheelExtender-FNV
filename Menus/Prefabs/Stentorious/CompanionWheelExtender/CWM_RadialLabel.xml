@@ -1,0 +1,6 @@
+<y>
+	<copy> 120 </copy>
+	<sub src="parent" trait="y"/>
+</y>
+<font> 3 </font>
+<wrapwidth> 250 </wrapwidth>

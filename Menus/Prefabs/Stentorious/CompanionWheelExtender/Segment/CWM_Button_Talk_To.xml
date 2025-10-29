@@ -1,0 +1,11 @@
+<_Submenu> <copy src="io()" trait="_CWE+Submenu"/> </_Submenu>
+<user3>
+	<copy> 0 </copy>
+	<add>
+		<copy> 3.1415925 </copy>
+		<onlyif>
+			<not src="io()" trait="_CWE+Submenu"/>
+			<or src="sibling(CWM_Button_Submenu_3)" trait="_active"/>
+		</onlyif>
+	</add>
+</user3>

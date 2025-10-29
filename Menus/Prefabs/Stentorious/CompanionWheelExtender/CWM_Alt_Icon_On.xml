@@ -1,0 +1,16 @@
+<alpha>
+	<copy> 255 </copy>
+	<mul src="parent()" trait="user10"/>
+	<onlyif>
+		<copy src="parent()" trait="user11"/>
+		<eq> 1 </eq>
+		<and> <not src="parent()" trait="_Submenu"/> </and>
+	</onlyif>
+</alpha>
+<brightness>
+	<copy> 255 </copy>
+	<sub>
+		<copy> 127 </copy>
+		<onlyifnot src="parent()" trait="target"/>
+	</sub>
+</brightness>

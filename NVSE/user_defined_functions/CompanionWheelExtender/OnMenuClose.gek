@@ -1,0 +1,23 @@
+int iMenuID
+
+begin function {iMenuID}
+
+	; Re-enable controls
+	EnableButton 4096
+	EnableButton 16384
+	EnableButton 32768
+	EK 256
+
+	if eval GetActiveMenuMode == 1013
+		return
+	endif
+
+	; FPS Weapon Lowering workaround
+	if eval IsModLoaded "FPS Weapon Lowering.esp"
+		SetScriptDisabled (EditorIDToFormID "FPSLoweringScript") 0
+	endif
+
+	CloseFileSO (Goo1.AuxVarGetStr "*CompWheelExt" 0) 1
+	Goo1.AuxVarErase "*CompWheelExt"
+
+end

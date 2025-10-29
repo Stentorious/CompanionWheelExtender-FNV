@@ -1,0 +1,19 @@
+<_CWE+Init> 0 </_CWE+Init>
+<_CWE+Companion> 0 </_CWE+Companion>
+<_CWE+Submenu> 0 </_CWE+Submenu>
+<_CWE+PageString> Page: 1/1 </_CWE+PageString>
+<_CWE+PageCount> 1 </_CWE+PageCount>
+<_CWE+PageCurrent> 1 </_CWE+PageCurrent>
+<_CWE+Exit> <copy src="child(VUI+ExitBackground)" trait="visible" /> </_CWE+Exit>
+<_CWE+Selection>
+	<copy> -1 </copy>
+	<add> <copy> 1 </copy> <onlyif> <copy src="CWM_Button_Aggressive_Passive" trait="alpha" /> <gt> 150 </gt> </onlyif> </add>
+	<add> <copy> 2 </copy> <onlyif> <copy src="CWM_Button_Use_Stim" trait="alpha" /> <gt> 150 </gt> </onlyif> </add>
+	<add> <copy> 3 </copy> <onlyif> <copy src="CWM_Button_Stay_Follow" trait="alpha" /> <gt> 150 </gt> </onlyif> </add>
+	<add> <copy> 4 </copy> <onlyif> <copy src="CWM_Button_Talk_To" trait="alpha" /> <gt> 150 </gt> </onlyif> </add>
+	<add> <copy> 5 </copy> <onlyif> <copy src="CWM_Button_Back_Up" trait="alpha" /> <gt> 150 </gt> </onlyif> </add>
+	<add> <copy> 6 </copy> <onlyif> <copy src="CWM_Button_Near_Far" trait="alpha" /> <gt> 150 </gt> </onlyif> </add>
+	<add> <copy> 7 </copy> <onlyif> <copy src="CWM_Button_Open_Inventory" trait="alpha" /> <gt> 150 </gt> </onlyif> </add>
+	<add> <copy> 8 </copy> <onlyif> <copy src="CWM_Button_Ranged_Melee" trait="alpha" /> <gt> 150 </gt> </onlyif> </add>
+	<add> <copy> 9 </copy> <onlyif src="io()" trait="_CWE+Exit" /> </add>
+</_CWE+Selection>

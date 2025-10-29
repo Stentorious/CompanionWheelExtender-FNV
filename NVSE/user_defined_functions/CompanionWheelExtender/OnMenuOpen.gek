@@ -1,0 +1,125 @@
+int iMenuID
+
+int iPageCount
+int iPageCurrent
+ref rTemp
+array_var aJSON
+array_var aForE
+array_var aWheelSection
+array_var aSectionMap
+array_var aFunction
+string_var sJSONPath
+string_var sTilePath
+string_var sFunction
+
+begin function {iMenuID}
+
+	if eval GetUIFloatAlt "CompanionWheelMenu\_CWE+Init" == 1
+		DisableButton 4096
+		DK 256
+		if eval GetUIFloatAlt "CompanionWheelMenu\_CWE+PageCurrent"
+			DisableButton 16384
+			DisableButton 32768
+		endif
+		return
+	endif
+	SetUIFloatAlt "CompanionWheelMenu\_CWE+Init" 1
+
+	; Hide controller selection callout
+	SetUIFloatAlt "CompanionWheelMenu\NOGLOW_BRANCH\CWM_MainRect\CWM_Callout_Select\visible" 0
+
+	; Check for valid companion wheel add-on config
+	if eval IsReference (rTemp = GetMenuTargetRef 1075) == 0
+		return
+	endif
+
+	SetUIStringAlt "CompanionWheelMenu\NOGLOW_BRANCH\CWM_MainRect\CWM_ButtonPreviewText\string" "%n" rTemp
+	SetUIStringAlt "CompanionWheelMenu\NOGLOW_BRANCH\CWM_MainRect\CWM_ButtonPreviewText_Clone\_Submenu_-1" "%n" rTemp
+
+	sJSONPath = "CompanionWheelExtender\" + (GetEditorID (rTemp.GBO)) + ".json"
+	if eval FileExists (sJSONPath) == 0
+		return
+	endif
+
+	; Validate JSON
+	if eval TestExpr (aJSON = ReadFromJSON ("Data\" + (sJSONPath)) "" 0 1)
+	else
+		PrintC "Companion Wheel Extender: Invalid -> %z" sJSONPath
+		return
+	endif
+
+	; Replace default ions
+	if eval Ar_HasKey aJSON "defaultIcons"
+		aSectionMap = Ar_Map "0"::"CWM_Button_Aggressive_Passive", "1"::"CWM_Button_Use_Stim", "2"::"CWM_Button_Stay_Follow", "3"::"CWM_Button_Talk_To", "4"::"CWM_Button_Back_Up", "5"::"CWM_Button_Near_Far", "6"::"CWM_Button_Open_Inventory", "7"::"CWM_Button_Ranged_Melee"
+		foreach aForE <- aJSON["defaultIcons"]
+			aWheelSection = *aForE
+			sTilePath = "CompanionWheelMenu\NOGLOW_BRANCH\CWM_MainRect\" + (aSectionMap[(aForE["key"])]) + "\"
+			if eval Ar_HasKey aForE["value"] "texture"
+				if eval Ar_HasKey aWheelSection["texture"] "on"
+					SetUIStringAlt ((sTilePath) + "user9") (aWheelSection["texture"]["on"])
+				endif
+				if eval Ar_HasKey aWheelSection["texture"] "off"
+					SetUIStringAlt ((sTilePath) + "user8") (aWheelSection["texture"]["off"])
+				endif
+			endif
+			if eval Ar_HasKey aForE["value"] "textureAlt"
+				if eval Ar_HasKey aWheelSection["textureAlt"] "on"
+					SetUIStringAlt ((sTilePath) + "user13") (aWheelSection["textureAlt"]["on"])
+				endif
+				if eval Ar_HasKey aWheelSection["textureAlt"] "off"
+					SetUIStringAlt ((sTilePath) + "user12") (aWheelSection["textureAlt"]["off"])
+				endif
+			endif
+		loop
+	endif
+
+	if eval Ar_HasKey aJSON "pages" == 0
+		;PrintC "Companion Wheel Extender: Invalid -> %z" sJSONPath
+		return
+	endif
+
+	; Update page count
+	iPageCount = (Ar_Size (aJSON["pages"])) + 1
+	iPageCurrent = 1
+	Goo1.AuxVarSetStr "*CompWheelExt" ("Data\" + (sJSONPath)) 0
+	SetUIFloatAlt "CompanionWheelMenu\_CWE+PageCount" iPageCount
+	SetUIFloatAlt "CompanionWheelMenu\_CWE+PageCurrent" iPageCurrent
+	SetUIStringAlt "CompanionWheelMenu\_CWE+PageString" "Page: %g/%g" iPageCurrent iPageCount
+
+	; Menu open function
+	if eval Ar_HasKey aJSON "callOpen"
+
+		aFunction = aJSON["callOpen"]
+		sFunction = aFunction["value"]
+		if eval (aFunction["type"]) == "udf"
+			if TestExpr (rTemp = EditorIDToFormID (sFunction))
+				Call (rTemp)
+			endif
+		elseif eval (aFunction["type"]) == "file"
+			Call (CompileScript (sFunction))
+		elseif eval (aFunction["type"]) == "event"
+			DispatchEventAlt (sFunction)
+		elseif eval (aFunction["type"]) == "snippet"
+			RunScriptSnippet 0 (sFunction)
+		elseif eval (aFunction["type"]) == "console"
+			Console (sFunction)
+		endif
+	endif
+
+	; FPS Weapon Lowering workaround
+	if eval IsModLoaded "FPS Weapon Lowering.esp"
+		SetScriptDisabled (EditorIDToFormID "FPSLoweringScript") 1
+	endif
+
+	; Disable hardcoded button inputs
+	DisableButton 4096	; A Button
+	DK 256				; Left Click
+
+	; Enable submenu
+	SetUIFloatAlt "CompanionWheelMenu\_CWE+Companion" 1
+
+	; Cleanup
+	aJSON = aForE = aSectionMap = aWheelSection = aFunction = Ar_Null
+	sv_Destruct sJSONPath sTilePath sFunction
+
+end

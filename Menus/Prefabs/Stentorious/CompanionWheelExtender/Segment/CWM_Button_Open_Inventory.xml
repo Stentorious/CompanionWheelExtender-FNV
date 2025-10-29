@@ -1,0 +1,26 @@
+<_Submenu> <copy src="io()" trait="_CWE+Submenu"/> </_Submenu>
+<user2>
+	<copy> 6.283185 </copy>
+	<sub>
+		<copy> 1.5707961 </copy>
+		<onlyif>
+			<not src="io()" trait="_CWE+Submenu"/>
+			<or src="sibling(CWM_Button_Submenu_6)" trait="_active"/>
+		</onlyif>
+	</sub>
+	<sub>
+		<copy>0</copy>
+		<add>
+			<copy> 0.5235987 </copy>
+			<onlyifnot src="sibling(CWM_Button_Submenu_5)" trait="_active"/>
+		</add>
+		<add>
+			<copy> 1.0471974 </copy>
+			<onlyifnot src="sibling(CWM_Button_Submenu_4)" trait="_active"/>
+		</add>
+		<onlyif>
+			<copy src="io()" trait="_CWE+Submenu"/>
+			<and> <not src="sibling(CWM_Button_Submenu_5)" trait="_active"/> </and>
+		</onlyif>
+	</sub>
+</user2>

@@ -1,0 +1,127 @@
+<rect name="CWM_PageLabel">
+	<visible> 1 </visible>
+	<locus> 1 </locus>
+	<x> <copy src="sibling(CWM_RadialLabel)" trait="x"/> </x>
+	<y>
+		<copy src="sibling(CWM_RadialLabel)" trait="y"/>
+		<add> 35 </add>
+	</y>
+	<depth> 4 </depth>
+	<_font> <copy src="sibling(CWM_RadialLabel)" trait="font"/> </_font>
+
+	<text name="PageLabel">
+		<visible> 1 </visible>
+		<locus> 1 </locus>
+		<x> 0 </x>
+		<y> 0 </y>
+		<font> <copy src="parent()" trait="_font"/> </font>
+		<justify> &center; </justify>
+		<string> <copy src="io()" trait="_CWE+PageString"/> </string>
+	</text>
+
+	<image name="ButtonBack">
+		<visible> <copy src="globals" trait="_Has360Controller"/> </visible>
+		<locus> 1 </locus>
+		<x>
+			<copy> 0 </copy>
+			<sub>
+				<copy src="sibling(PageLabel)" trait="width"/>
+				<div> 2 </div>
+				<add src="me()" trait="width"/>
+				<add> 3 </add>
+			</sub>
+		</x>
+		<y>
+			<copy> 0 </copy>
+			<sub>
+				<copy src="sibling(PageLabel)" trait="height"/>
+				<div> 2 </div>
+			</sub>
+		</y>
+		<width> 48 </width>
+		<height> <copy src="me()" trait="width"/> </height>
+
+		<brightness>
+			<copy> 127 </copy>
+			<onlyif>
+				<copy src="io()" trait="_CWE+PageCurrent"/>
+				<gt> 1 </gt>
+			</onlyif>
+			<add> 128 </add>
+		</brightness>
+
+		<filename> glow_general_button_lb.dds </filename>
+		<texatlas> Interface\InterfaceShared.tai </texatlas>
+	</image>
+
+	<image name="ButtonForward">
+		<visible> <copy src="globals" trait="_Has360Controller"/> </visible>
+		<locus> 1 </locus>
+		<x>
+			<copy src="sibling(PageLabel)" trait="width"/>
+			<div> 2 </div>
+			<add> 5 </add>
+		</x>
+		<y> <copy src="sibling(ButtonBack)" trait="y"/> </y>
+		<width> 48 </width>
+		<height> <copy src="me()" trait="width"/> </height>
+		<brightness>
+			<copy> 127 </copy>
+			<onlyif>
+				<copy src="io()" trait="_CWE+PageCurrent"/>
+				<lt src="io()" trait="_CWE+PageCount"/>
+			</onlyif>
+			<add> 128 </add>
+		</brightness>
+		<filename> glow_general_button_rb.dds </filename>
+		<texatlas> Interface\InterfaceShared.tai </texatlas>
+	</image>
+
+	<text name="KeyBack">
+		<visible> <not src="globals" trait="_Has360Controller"/> </visible>
+		<locus> 1 </locus>
+		<x>
+			<copy> 0 </copy>
+			<sub>
+				<copy src="sibling(PageLabel)" trait="width"/>
+				<div> 2 </div>
+				<add> 10 </add>
+			</sub>
+		</x>
+		<y> 0 </y>
+		<brightness>
+			<copy> 127 </copy>
+			<onlyif>
+				<copy src="io()" trait="_CWE+PageCurrent"/>
+				<gt> 1 </gt>
+			</onlyif>
+			<add> 128 </add>
+		</brightness>
+		<font> <copy src="parent()" trait="_font"/> </font>
+		<justify> &right; </justify>
+		<string> Q) </string>
+	</text>
+
+	<text name="KeyForward">
+		<visible> <not src="globals" trait="_Has360Controller"/> </visible>
+		<locus> 1 </locus>
+		<x>
+			<copy src="sibling(PageLabel)" trait="width"/>
+			<div> 2 </div>
+			<add> 11 </add>
+		</x>
+		<y> 0 </y>
+		<brightness>
+			<copy> 127 </copy>
+			<onlyif>
+				<copy src="io()" trait="_CWE+PageCurrent"/>
+				<lt src="io()" trait="_CWE+PageCount"/>
+			</onlyif>
+			<add> 128 </add>
+		</brightness>
+		<font> <copy src="parent()" trait="_font"/> </font>
+		<justify> &left; </justify>
+		<string> E) </string>
+	</text>
+
+</rect>

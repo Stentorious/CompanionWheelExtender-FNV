@@ -1,0 +1,143 @@
+int iKeyID
+
+int iController
+int iInput
+int iSlice
+int iType
+int iPageCount
+int iPageCurrent
+ref rActor
+ref rCommand
+string_var sCommand
+string_var sTilePath
+
+begin function {iKeyID}
+
+	; Submenu enabled for companion
+	if eval GetUIFloatAlt "CompanionWheelMenu\_CWE+Companion" != 1 || MenuMode 3 || GetActiveMenuMode != 1075
+		return
+	endif
+
+	; Current menu selection
+	iSlice = GetUIFloatAlt "CompanionWheelMenu\_CWE+Selection"
+	rActor = GetMenuTargetRef 1075
+	iController = GetController
+
+	; Input type
+	if eval (iKeyID == 256 && !iController) || (iKeyID == 4096 && iController)
+		iInput = 1
+	elseif eval (iKeyID == 18 && !iController) || (iKeyID == 512 && iController)
+		iInput = 2
+	elseif eval (iKeyID == 16 && !iController) || (iKeyID == 256 && iController)
+		iInput = 3
+	endif
+
+	; Exit button
+	if eval iSlice == 8 && iInput == 1
+		ClickMenuButton "CompanionWheelMenu#11" 1
+		return
+	endif
+
+	iPageCount = GetUIFloatAlt "CompanionWheelMenu\_CWE+PageCount"
+	iPageCurrent = GetUIFloatAlt "CompanionWheelMenu\_CWE+PageCurrent"
+
+	; Forward page
+	if eval iInput == 2
+		if eval iPageCurrent == iPageCount
+			PlaySound UIMenuCancel 1
+			return
+		elseif eval iPageCurrent == 1
+			DisableButton 16384
+			DisableButton 32768
+			SetUIFloatAlt "CompanionWheelMenu\_CWE+Submenu" 1
+		endif
+		SetUIFloatAlt "CompanionWheelMenu\_CWE+PageCurrent" (iPageCurrent += 1)
+		Call (CompileScript "CompanionWheelExtender\UpdatePage.gek") (ReadFromJSON (Goo1.AuxVarGetStr "*CompWheelExt" 0) "" 0 1)
+		PlaySound UIMenuOK 1
+		return
+	endif
+
+	; Back page
+	if eval iInput == 3
+		if eval iPageCurrent == 1
+			PlaySound UIMenuCancel 1
+			return
+		endif
+		SetUIFloatAlt "CompanionWheelMenu\_CWE+PageCurrent" (iPageCurrent -= 1)
+		PlaySound UIMenuOK 1
+		if eval iPageCurrent == 1
+			EnableButton 16384
+			EnableButton 32768
+			SetUIFloatAlt "CompanionWheelMenu\_CWE+Submenu" 0
+			SetUIStringAlt "CompanionWheelMenu\_CWE+PageString" "Page: %g/%g" iPageCurrent iPageCount
+		else
+			Call (CompileScript "CompanionWheelExtender\UpdatePage.gek") (ReadFromJSON (Goo1.AuxVarGetStr "*CompWheelExt" 0) "" 0 1)
+		endif
+		return
+	endif
+
+	; In main menu
+	if eval GetUIFloatAlt "CompanionWheelMenu\_CWE+Submenu" == 0
+
+		if eval iSlice > -1 && iInput == 1
+			ClickMenuButton ("CompanionWheelMenu#" + $iSlice) 1
+		endif
+
+	; In submenu
+	else
+
+		if eval iSlice == -1 || iInput != 1
+			return
+		endif
+
+		sTilePath = "CompanionWheelMenu\NOGLOW_BRANCH\CWM_MainRect\CWM_Button_Submenu_" + $iSlice + "\"
+
+		; Button enabled
+		if eval GetUIFloatAlt ((sTilePath) + "target") == 1
+
+			iType = GetUIFloatAlt ((sTilePath) + "_command_type")
+			sCommand = GetUIString ((sTilePath) + "_command")
+
+			; Script snippet
+			if eval iType == 4
+				rActor.RunScriptSnippet 0 (sCommand)
+
+			; Event
+			elseif eval iType == 3
+				DispatchEventAlt (sCommand) rActor
+
+			; CompileScript
+			elseif eval iType == 2
+				Call (CompileScript (sCommand)) rActor
+
+			; UDF
+			elseif eval iType == 1 && IsFormValid (rCommand = EditorIDToFormID (sCommand))
+				Call rCommand rActor
+
+			; Topic
+			elseif eval iType == 6 && IsFormValid (rCommand = EditorIDToFormID (sCommand))
+				rActor.CCCSayTo Player rCommand
+			endif
+
+			; Close menu
+			if eval GetUIFloatAlt ((sTilePath) + "_close") == 1
+				ClickMenuButton "CompanionWheelMenu#11" 1
+			endif
+
+			; Click sound
+			if eval GetUIFloatAlt ((sTilePath) + "_sound_type") == 0
+				PlaySound (EditorIDToFormID (GetUIString ((sTilePath) + "_sound"))) 1
+			else
+				PlaySoundFromPath (GetUIString ((sTilePath) + "_sound")) 0 0 1
+			endif
+
+		; Button disabled
+		else
+			PlaySound UIMenuCancel 1
+		endif
+
+		sv_Destruct sTilePath sCommand
+
+	endif
+
+end

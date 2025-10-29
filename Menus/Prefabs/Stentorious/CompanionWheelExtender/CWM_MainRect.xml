@@ -1,0 +1,246 @@
+<radial name="CWM_Button_Submenu_0">
+	<id> 100 </id>
+	<visible>
+		<copy src="io()" trait="_CWE+Submenu"/>
+		<and src="me()" trait="_active"/>
+	</visible>
+	<alpha> 0 </alpha>
+	<depth> <copy src="sibling(CWM_Button_Aggressive_Passive)" trait="depth"/> <sub> 1 </sub> </depth>
+	<filename> Interface\shared\empty.dds </filename>
+	<user6> <copy src="sibling(CWM_Button_Aggressive_Passive)" trait="user6"/> </user6>
+	<user7> <copy src="sibling(CWM_Button_Aggressive_Passive)" trait="user7"/> </user7>
+	<user8> Interface\companion_wheel\comp_sub_talk_off.dds </user8>
+	<user9> Interface\companion_wheel\comp_sub_talk_on.dds </user9>
+	<user10> <copy src="sibling(CWM_Button_Aggressive_Passive)" trait="user10"/> </user10>
+	<include src="icon_companion_wheel.xml"/>
+	<_close> 1 </_close>
+	<_condition_type> 0 </_condition_type>
+	<_condition> 0 </_condition>
+	<_command_type> 0 </_command_type>
+	<_command> 0 </_command>
+	<_sound_type> 0 </_sound_type>
+	<_sound> UIMenuOK </_sound>
+	<_active> 0 </_active>
+	<target> 1 </target>
+</radial>
+
+<radial name="CWM_Button_Submenu_1">
+	<id> 101 </id>
+	<visible>
+		<copy src="io()" trait="_CWE+Submenu"/>
+		<and src="me()" trait="_active"/>
+	</visible>
+	<alpha> 0 </alpha>
+	<depth> <copy src="sibling(CWM_Button_Use_Stim)" trait="depth"/> <sub> 1 </sub> </depth>
+	<filename> Interface\shared\empty.dds </filename>
+	<user6> <copy src="sibling(CWM_Button_Use_Stim)" trait="user6"/> </user6>
+	<user7> <copy src="sibling(CWM_Button_Use_Stim)" trait="user7"/> </user7>
+	<user8> Interface\companion_wheel\Comp_talk_off.dds </user8>
+	<user9> Interface\companion_wheel\Comp_talk_on.dds </user9>
+	<user10> <copy src="sibling(CWM_Button_Use_Stim)" trait="user10"/> </user10>
+	<include src="icon_companion_wheel.xml"/>
+	<_close> 1 </_close>
+	<_condition_type> 0 </_condition_type>
+	<_condition> 0 </_condition>
+	<_command_type> 0 </_command_type>
+	<_command> 0 </_command>
+	<_sound_type> 0 </_sound_type>
+	<_sound> UIMenuOK </_sound>
+	<_active> 0 </_active>
+	<target> 1 </target>
+</radial>
+
+<radial name="CWM_Button_Submenu_2">
+	<id> 102 </id>
+	<visible>
+		<copy src="io()" trait="_CWE+Submenu"/>
+		<and src="me()" trait="_active"/>
+	</visible>
+	<alpha> 0 </alpha>
+	<depth> <copy src="sibling(CWM_Button_Stay_Follow)" trait="depth"/> <sub> 1 </sub> </depth>
+	<filename> Interface\shared\empty.dds </filename>
+	<user6> <copy src="sibling(CWM_Button_Stay_Follow)" trait="user6"/> </user6>
+	<user7> <copy src="sibling(CWM_Button_Stay_Follow)" trait="user7"/> </user7>
+	<user8> Interface\companion_wheel\Comp_talk_off.dds </user8>
+	<user9> Interface\companion_wheel\Comp_talk_on.dds </user9>
+	<user10> <copy src="sibling(CWM_Button_Stay_Follow)" trait="user10"/> </user10>
+	<include src="icon_companion_wheel.xml"/>
+	<_close> 1 </_close>
+	<_condition_type> 0 </_condition_type>
+	<_condition> 0 </_condition>
+	<_command_type> 0 </_command_type>
+	<_command> 0 </_command>
+	<_sound_type> 0 </_sound_type>
+	<_sound> UIMenuOK </_sound>
+	<_active> 0 </_active>
+	<target> 1 </target>
+</radial>
+
+<radial name="CWM_Button_Submenu_3">
+	<id> 103 </id>
+	<visible>
+		<copy src="io()" trait="_CWE+Submenu"/>
+		<and src="me()" trait="_active"/>
+	</visible>
+	<alpha> 0 </alpha>
+	<depth> <copy src="sibling(CWM_Button_Talk_To)" trait="depth"/> <sub> 1 </sub> </depth>
+	<filename> Interface\shared\empty.dds </filename>
+	<user6> <copy src="sibling(CWM_Button_Talk_To)" trait="user6"/> </user6>
+	<user7> <copy src="sibling(CWM_Button_Talk_To)" trait="user7"/> </user7>
+	<user8> Interface\companion_wheel\Comp_talk_off.dds </user8>
+	<user9> Interface\companion_wheel\Comp_talk_on.dds </user9>
+	<user10> <copy src="sibling(CWM_Button_Talk_To)" trait="user10"/> </user10>
+	<include src="icon_companion_wheel.xml"/>
+	<_close> 1 </_close>
+	<_condition_type> 0 </_condition_type>
+	<_condition> 0 </_condition>
+	<_command_type> 0 </_command_type>
+	<_command> 0 </_command>
+	<_sound_type> 0 </_sound_type>
+	<_sound> UIMenuOK </_sound>
+	<_active> 0 </_active>
+	<target> 1 </target>
+</radial>
+
+<radial name="CWM_Button_Submenu_4">
+	<id> 104 </id>
+	<visible>
+		<copy src="io()" trait="_CWE+Submenu"/>
+		<and src="me()" trait="_active"/>
+	</visible>
+	<alpha> 0 </alpha>
+	<depth> <copy src="sibling(CWM_Button_Back_Up)" trait="depth"/> <sub> 1 </sub> </depth>
+	<filename> Interface\shared\empty.dds </filename>
+	<user6> <copy src="sibling(CWM_Button_Back_Up)" trait="user6"/> </user6>
+	<user7> <copy src="sibling(CWM_Button_Back_Up)" trait="user7"/> </user7>
+	<user8> Interface\companion_wheel\Comp_talk_off.dds </user8>
+	<user9> Interface\companion_wheel\Comp_talk_on.dds </user9>
+	<user10> <copy src="sibling(CWM_Button_Back_Up)" trait="user10"/> </user10>
+	<include src="icon_companion_wheel.xml"/>
+	<_close> 1 </_close>
+	<_condition_type> 0 </_condition_type>
+	<_condition> 0 </_condition>
+	<_command_type> 0 </_command_type>
+	<_command> 0 </_command>
+	<_sound_type> 0 </_sound_type>
+	<_sound> UIMenuOK </_sound>
+	<_active> 0 </_active>
+	<target> 1 </target>
+</radial>
+
+<radial name="CWM_Button_Submenu_5">
+	<id> 105 </id>
+	<visible>
+		<copy src="io()" trait="_CWE+Submenu"/>
+		<and src="me()" trait="_active"/>
+	</visible>
+	<alpha> 0 </alpha>
+	<depth> <copy src="sibling(CWM_Button_Near_Far)" trait="depth"/> <sub> 1 </sub> </depth>
+	<filename> Interface\shared\empty.dds </filename>
+	<user6> <copy src="sibling(CWM_Button_Near_Far)" trait="user6"/> </user6>
+	<user7> <copy src="sibling(CWM_Button_Near_Far)" trait="user7"/> </user7>
+	<user8> Interface\companion_wheel\Comp_talk_off.dds </user8>
+	<user9> Interface\companion_wheel\Comp_talk_on.dds </user9>
+	<user10> <copy src="sibling(CWM_Button_Near_Far)" trait="user10"/> </user10>
+	<include src="icon_companion_wheel.xml"/>
+	<_close> 1 </_close>
+	<_condition_type> 0 </_condition_type>
+	<_condition> 0 </_condition>
+	<_command_type> 0 </_command_type>
+	<_command> 0 </_command>
+	<_sound_type> 0 </_sound_type>
+	<_sound> UIMenuOK </_sound>
+	<_active> 0 </_active>
+	<target> 1 </target>
+</radial>
+
+<radial name="CWM_Button_Submenu_6">
+	<id> 106 </id>
+	<visible>
+		<copy src="io()" trait="_CWE+Submenu"/>
+		<and src="me()" trait="_active"/>
+	</visible>
+	<alpha> 0 </alpha>
+	<depth> <copy src="sibling(CWM_Button_Open_Inventory)" trait="depth"/> <sub> 1 </sub> </depth>
+	<filename> Interface\shared\empty.dds </filename>
+	<user6> <copy src="sibling(CWM_Button_Open_Inventory)" trait="user6"/> </user6>
+	<user7> <copy src="sibling(CWM_Button_Open_Inventory)" trait="user7"/> </user7>
+	<user8> Interface\companion_wheel\Comp_talk_off.dds </user8>
+	<user9> Interface\companion_wheel\Comp_talk_on.dds </user9>
+	<user10> <copy src="sibling(CWM_Button_Open_Inventory)" trait="user10"/> </user10>
+	<include src="icon_companion_wheel.xml"/>
+	<_close> 1 </_close>
+	<_condition_type> 0 </_condition_type>
+	<_condition> 0 </_condition>
+	<_command_type> 0 </_command_type>
+	<_command> 0 </_command>
+	<_sound_type> 0 </_sound_type>
+	<_sound> UIMenuOK </_sound>
+	<_active> 0 </_active>
+	<target> 1 </target>
+</radial>
+
+<radial name="CWM_Button_Submenu_7">
+	<id> 107 </id>
+	<visible>
+		<copy src="io()" trait="_CWE+Submenu"/>
+		<and src="me()" trait="_active"/>
+	</visible>
+	<alpha> 0 </alpha>
+	<depth> <copy src="sibling(CWM_Button_Ranged_Melee)" trait="depth"/> <sub> 1 </sub> </depth>
+	<filename> Interface\shared\empty.dds </filename>
+	<user6> <copy src="sibling(CWM_Button_Ranged_Melee)" trait="user6"/> </user6>
+	<user7> <copy src="sibling(CWM_Button_Ranged_Melee)" trait="user7"/> </user7>
+	<user8> Interface\companion_wheel\Comp_talk_off.dds </user8>
+	<user9> Interface\companion_wheel\Comp_talk_on.dds </user9>
+	<user10> <copy src="sibling(CWM_Button_Ranged_Melee)" trait="user10"/> </user10>
+	<include src="icon_companion_wheel.xml"/>
+	<_close> 1 </_close>
+	<_condition_type> 0 </_condition_type>
+	<_condition> 0 </_condition>
+	<_command_type> 0 </_command_type>
+	<_command> 0 </_command>
+	<_sound_type> 0 </_sound_type>
+	<_sound> UIMenuOK </_sound>
+	<_active> 0 </_active>
+	<target> 1 </target>
+</radial>
+
+<text name="CWM_ButtonPreviewText_Clone">
+	<visible> <not src="sibling(CWM_ButtonPreviewText)" trait="visible"/> </visible>
+	<x>
+		<copy src="parent" trait="width"/>
+		<div> 2 </div>
+		<add> 3 </add>
+	</x>
+	<y>
+		<copy> 205 </copy>
+		<sub src="parent" trait="y"/>
+	</y>
+	<font> 3 </font>
+	<justify> &center; </justify>
+	<wrapwidth> 300 </wrapwidth>
+	<depth> 4 </depth>
+	<string> <copy src="me()" trait="_Submenu"/> </string>
+	<_Submenu>
+		<copy src="io()" trait="_CWE+Selection"/>
+		<copy src="me" trait="_Submenu_"/>
+	</_Submenu>
+	<_Submenu_-1> &-sSpace; </_Submenu_-1>
+	<_Submenu_0> &-sSpace; </_Submenu_0>
+	<_Submenu_1> &-sSpace; </_Submenu_1>
+	<_Submenu_2> &-sSpace; </_Submenu_2>
+	<_Submenu_3> &-sSpace; </_Submenu_3>
+	<_Submenu_4> &-sSpace; </_Submenu_4>
+	<_Submenu_5> &-sSpace; </_Submenu_5>
+	<_Submenu_6> &-sSpace; </_Submenu_6>
+	<_Submenu_7> &-sSpace; </_Submenu_7>
+	<_Submenu_8> &-sExit; </_Submenu_8>
+</text>
+<!--
+<hotrect name="CWE_InputHandler">
+	<id> 100 </id>
+	<visible> 1 </visible>
+	<target> 1 </target>
+</hotrect>
+  -->

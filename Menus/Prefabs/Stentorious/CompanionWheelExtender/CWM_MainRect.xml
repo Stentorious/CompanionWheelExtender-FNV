@@ -237,10 +237,3 @@
 	<_Submenu_7> &-sSpace; </_Submenu_7>
 	<_Submenu_8> &-sExit; </_Submenu_8>
 </text>
-<!--
-<hotrect name="CWE_InputHandler">
-	<id> 100 </id>
-	<visible> 1 </visible>
-	<target> 1 </target>
-</hotrect>
-  -->
